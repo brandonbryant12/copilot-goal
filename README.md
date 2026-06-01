@@ -13,7 +13,9 @@ The point is simple: give Copilot one durable objective, make it track progress 
 Install into the current repository:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/brandonbryant12/copilot-goal/main/scripts/install.sh | bash -s -- --repo .
+COPILOT_GOAL_VERSION=v0.1.0
+curl -fsSL "https://raw.githubusercontent.com/brandonbryant12/copilot-goal/${COPILOT_GOAL_VERSION}/scripts/install.sh" \
+  | bash -s -- --repo . --raw-base "https://raw.githubusercontent.com/brandonbryant12/copilot-goal/${COPILOT_GOAL_VERSION}"
 ```
 
 Or, from a clone of this repository:
