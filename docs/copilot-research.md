@@ -53,6 +53,7 @@ Source: https://docs.github.com/en/copilot/reference/copilot-billing/request-bas
 
 1. Use a prompt file for the visible `/goal` command in VS Code.
 2. Use a skill for reusable behavior and optional scripts.
-3. Store durable state in `.copilot-goals/current.md` so Copilot can resume with compact context.
-4. Avoid always-on repository instructions, because goal tracking is task-specific and should not inflate every Copilot request.
-5. Encourage one rich initial prompt, batched questions, and local tool use to reduce both AI-credit usage and legacy premium-request usage.
+3. Store durable human-readable state in `.copilot-goals/current.md` so Copilot can resume with compact context.
+4. Store structured goal state in `.copilot-goals/goals.sqlite`, mirroring Codex's observed `thread_goals` table where possible.
+5. Avoid always-on repository instructions, because goal tracking is task-specific and should not inflate every Copilot request.
+6. Encourage one rich initial prompt, batched questions, and local tool use to reduce both AI-credit usage and legacy premium-request usage.

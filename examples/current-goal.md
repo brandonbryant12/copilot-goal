@@ -1,9 +1,11 @@
 # Copilot Goal
 
-ID: 20260601T120000Z-example-payment-adapter
+Thread ID: example-thread
+Goal ID: 20260601T120000Z-example-payment-adapter
 Created: 2026-06-01T12:00:00Z
 Updated: 2026-06-01T12:05:00Z
 State: active
+Token Budget: unbounded
 
 ## Objective
 
@@ -24,6 +26,7 @@ Replace the legacy payment adapter with the v2 client and verify checkout still 
 - Use local search to find payment code before asking the user.
 - Batch any external API or credential questions.
 - Keep this file compact so future continuation prompts are cheap.
+- Use the SQLite ledger for structured status, token budget, token usage, and elapsed time.
 
 ## Plan
 

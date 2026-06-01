@@ -4,16 +4,16 @@
 
 - a VS Code prompt file that appears as `/goal`
 - an agent skill that can be installed into Copilot-enabled repositories
-- a tiny local state helper that writes `.copilot-goals/current.md`
+- a local state helper that writes `.copilot-goals/current.md` and a Codex-shaped SQLite ledger
 
-The point is simple: give Copilot one durable objective, make it track progress locally, and reduce repeated user prompts while still forcing a clear finish condition.
+The point is simple: give Copilot one durable objective, make it track progress locally, and reduce repeated user prompts while still forcing a clear finish condition. The helper mirrors Codex's observed `thread_goals` SQLite model where Copilot does not have a native goal runtime.
 
 ## Quick Install
 
 Install into the current repository:
 
 ```sh
-COPILOT_GOAL_VERSION=v0.1.0
+COPILOT_GOAL_VERSION=v0.2.0
 curl -fsSL "https://raw.githubusercontent.com/brandonbryant12/copilot-goal/${COPILOT_GOAL_VERSION}/scripts/install.sh" \
   | bash -s -- --repo . --raw-base "https://raw.githubusercontent.com/brandonbryant12/copilot-goal/${COPILOT_GOAL_VERSION}"
 ```
@@ -54,7 +54,15 @@ For an existing goal:
 /goal complete
 ```
 
-Copilot should create or update `.copilot-goals/current.md` in your workspace. That file is the durable state boundary: objective, plan, evidence, blockers, and completion criteria live there instead of being re-explained in every prompt.
+Copilot should create or update `.copilot-goals/current.md` and `.copilot-goals/goals.sqlite` in your workspace. The markdown file is the cheap context surface: objective, plan, evidence, blockers, and completion criteria live there instead of being re-explained in every prompt. The SQLite file is the structured ledger: `thread_id`, `goal_id`, status, optional token budget, token usage, elapsed seconds, and timestamps.
+
+You can inspect the ledger directly:
+
+```sh
+.github/skills/goal/scripts/goal.sh status
+.github/skills/goal/scripts/goal.sh db-path
+sqlite3 .copilot-goals/goals.sqlite 'select * from thread_goals;'
+```
 
 ## Why This Minimizes Usage
 
@@ -64,6 +72,7 @@ This package is designed for both models:
 
 - Put the whole objective in one `/goal` prompt instead of steering the agent with many follow-up prompts.
 - Persist state in `.copilot-goals/current.md` so resumed work can load a compact summary rather than the whole chat history.
+- Persist structured status and budget counters in `.copilot-goals/goals.sqlite` so automation does not need to parse prose.
 - Ask at most one batched clarification when the objective is genuinely ambiguous.
 - Prefer local search, file reads, tests, and tool calls over asking the user for information Copilot can discover.
 - Use lightweight or auto-selected models for status and routine continuation, reserving stronger models for hard planning or debugging.
@@ -75,7 +84,8 @@ For legacy premium-request plans, GitHub's docs say each user prompt in Copilot 
 
 - `.github/prompts/goal.prompt.md` is the slash-command entrypoint for VS Code.
 - `skills/goal/SKILL.md` is the reusable Copilot agent skill.
-- `skills/goal/scripts/goal.sh` creates and updates the goal state file.
+- `skills/goal/scripts/goal.sh` creates and updates the markdown state file and SQLite `thread_goals` ledger.
+- `docs/codex-goal-model.md` records the local Codex goal model that this repo emulates.
 - `docs/copilot-research.md` records the Copilot docs and billing assumptions behind the design.
 - `examples/current-goal.md` shows the state file format.
 
